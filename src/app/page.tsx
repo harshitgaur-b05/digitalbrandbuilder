@@ -163,12 +163,12 @@ export default function Home() {
         {/* Main Contents */}
         <main className="flex-grow">
           <Hero />
+          <ServicesSection />
           <TrustBanner />
           {/* Proof comes before the pitch */}
           <CaseStudies />
           <TestimonialSection />
           <ProblemSection />
-          <ServicesSection />
           <ProcessSection />
           <BlogSection />
           <AuditSection />

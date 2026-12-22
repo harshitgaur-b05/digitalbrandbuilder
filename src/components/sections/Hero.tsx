@@ -41,7 +41,7 @@ function StreetPlan() {
 
 export default function Hero() {
   return (
-    <section className="bg-background pt-24 md:pt-28">
+    <section className="bg-background pt-[72px]">
       <div className="dark relative isolate w-full overflow-hidden bg-[#123c2a] py-10 text-foreground md:py-16">
       <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-x-16 gap-y-8 px-5 md:px-8 lg:grid-cols-[1.15fr_0.85fr]">
         <StreetPlan />

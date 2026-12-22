@@ -46,8 +46,8 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 w-full z-50 transition-[padding,background-color,border-color] duration-200 ease-out ${
         isScrolled
-          ? "py-3 bg-background/95 backdrop-blur-xl border-b border-foreground/20 shadow-sm"
-          : "py-5 bg-transparent border-b border-transparent"
+          ? "py-2 bg-background/95 backdrop-blur-xl border-b border-foreground/20 shadow-sm"
+          : "py-3 bg-transparent border-b border-transparent"
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 md:px-8 flex items-center justify-between">
@@ -59,15 +59,15 @@ export default function Navbar() {
             alt="Digital Brand Builder Logo"
             width={48}
             height={48}
-            className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl shrink-0 shadow-xs"
+            className="w-10 h-10 rounded-xl shrink-0 shadow-xs"
             priority
           />
           <div className="flex flex-col justify-center leading-none select-none">
-            <div className="font-[family-name:var(--font-polysans)] text-[19px] sm:text-[22px] font-black tracking-tight">
+            <div className="font-[family-name:var(--font-polysans)] text-[18px] sm:text-[19px] font-black tracking-tight">
               <span className="text-foreground">Digital </span>
               <span className="text-[var(--color-ember-orange)]">Brand</span>
             </div>
-            <span className="font-[family-name:var(--font-polysans)] text-[19px] sm:text-[22px] font-black tracking-tight text-foreground">
+            <span className="font-[family-name:var(--font-polysans)] text-[18px] sm:text-[19px] font-black tracking-tight text-foreground">
               Builder
             </span>
           </div>
@@ -95,7 +95,7 @@ export default function Navbar() {
         {/* Desktop Right: Theme Toggler + CTA Button Block */}
         <div className="hidden lg:flex items-center gap-4">
           <AnimatedThemeToggler variant="star" />
-          <div className="flex flex-col items-center gap-1">
+          <div className="flex flex-row-reverse items-center gap-4">
             <Link
               href="/#audit"
               className="inline-flex items-center gap-2 font-[family-name:var(--font-polysans)] bg-cta text-cta-foreground px-5 py-2.5 rounded-md text-sm font-semibold active:scale-[0.97] transition-transform duration-150 ease-out"
@@ -105,7 +105,7 @@ export default function Navbar() {
             </Link>
             <a
               href="tel:+919211074113"
-              className="text-[11px] font-mono font-semibold text-muted-foreground hover:text-[var(--color-ember-orange)] transition-colors tracking-wide text-center"
+              className="text-xs font-mono font-semibold text-muted-foreground hover:text-[var(--color-ember-orange)] transition-colors tracking-wide text-center"
             >
               +91 92110 74113
             </a>
