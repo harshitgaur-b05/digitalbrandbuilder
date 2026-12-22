@@ -30,9 +30,10 @@ export async function POST(request: NextRequest) {
       { success: true, message: 'Your message has been received. Thank you!' },
       { status: 201 }
     );
-  } catch (error: any) {
+  } catch (error) {
+    console.error('Failed to save lead:', error);
     return NextResponse.json(
-      { success: false, error: error.message },
+      { success: false, error: 'Could not save your request. Please try again.' },
       { status: 500 }
     );
   }
