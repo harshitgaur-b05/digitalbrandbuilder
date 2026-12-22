@@ -6,7 +6,6 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowRight } from "lucide-react";
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
-import GooeyNav from "@/components/layout/GooeyNav";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -20,16 +19,6 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
-
-  // Derive active index from current route; default to 0 (Home) if no match.
-  // Use startsWith so nested routes like /blog/my-post highlight "Blog".
-  // Keep "/" as exact-only so it doesn't match every path.
-  const activeIndex = (() => {
-    const idx = navLinks.findIndex((l) =>
-      l.href === "/" ? pathname === "/" : pathname.startsWith(l.href)
-    );
-    return idx >= 0 ? idx : 0;
-  })();
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -55,7 +44,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 w-full z-50 transition-[padding,background-color,border-color] duration-200 ease-out ${
         isScrolled
           ? "py-3 bg-background/95 backdrop-blur-xl border-b border-foreground/20 shadow-sm"
           : "py-5 bg-transparent border-b border-transparent"
@@ -70,30 +59,38 @@ export default function Navbar() {
             alt="Digital Brand Builder Logo"
             width={48}
             height={48}
-            className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl transition-transform duration-300 group-hover:scale-105 shrink-0 shadow-xs"
+            className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl shrink-0 shadow-xs"
             priority
           />
-          <div className="flex flex-col justify-center leading-[0.86] select-none">
-            <div className="font-[family-name:var(--font-polysans)] text-[19px] sm:text-[22px] font-black tracking-tight lowercase">
-              <span className="text-foreground">digital </span>
-              <span className="text-[var(--color-ember-orange)]">brand</span>
+          <div className="flex flex-col justify-center leading-none select-none">
+            <div className="font-[family-name:var(--font-polysans)] text-[19px] sm:text-[22px] font-black tracking-tight">
+              <span className="text-foreground">Digital </span>
+              <span className="text-[var(--color-ember-orange)]">Brand</span>
             </div>
-            <span className="font-[family-name:var(--font-polysans)] text-[19px] sm:text-[22px] font-black tracking-tight text-foreground lowercase">
-              builder
+            <span className="font-[family-name:var(--font-polysans)] text-[19px] sm:text-[22px] font-black tracking-tight text-foreground">
+              Builder
             </span>
           </div>
         </Link>
 
-        {/* Desktop Nav — GooeyNav */}
-        <div className="hidden lg:flex items-center">
-          <GooeyNav
-            items={navLinks}
-            initialActiveIndex={activeIndex}
-            animationTime={600}
-            particleCount={15}
-            particleR={80}
-          />
-        </div>
+        {/* Desktop Nav */}
+        <nav className="hidden lg:flex items-center gap-1" aria-label="Main">
+          {navLinks.map(({ label, href }) => {
+            const isActive = href === "/" ? pathname === "/" : pathname.startsWith(href);
+            return (
+              <Link
+                key={href}
+                href={href}
+                aria-current={isActive ? "page" : undefined}
+                className={`rounded-md px-3.5 py-2 text-sm font-medium transition-colors duration-150 hover:text-foreground ${
+                  isActive ? "bg-muted text-foreground" : "text-muted-foreground"
+                }`}
+              >
+                {label}
+              </Link>
+            );
+          })}
+        </nav>
 
         {/* Desktop Right: Theme Toggler + CTA Button Block */}
         <div className="hidden lg:flex items-center gap-4">
@@ -101,10 +98,10 @@ export default function Navbar() {
           <div className="flex flex-col items-center gap-1">
             <Link
               href="/#audit"
-              className="inline-flex items-center gap-2 font-[family-name:var(--font-polysans)] bg-foreground text-background hover:bg-[var(--color-ember-orange)] hover:text-white px-5 py-2.5 rounded-md text-xs font-bold uppercase tracking-wider shadow-sm active:scale-95 transition-all duration-200 group"
+              className="inline-flex items-center gap-2 font-[family-name:var(--font-polysans)] bg-cta text-cta-foreground px-5 py-2.5 rounded-md text-sm font-semibold active:scale-[0.97] transition-transform duration-150 ease-out"
             >
-              Claim Free Brand Audit
-              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+              Get free audit
+              <ArrowRight className="w-3.5 h-3.5" />
             </Link>
             <a
               href="tel:+919211074113"
@@ -131,7 +128,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       <div
-        className={`fixed top-0 left-0 w-full h-screen bg-background/95 backdrop-blur-2xl z-40 flex flex-col items-center justify-between pt-28 pb-12 px-6 transition-all duration-500 ease-in-out ${
+        className={`fixed top-0 left-0 w-full h-screen bg-background/95 backdrop-blur-2xl z-40 flex flex-col items-center justify-between pt-28 pb-12 px-6 transition-[opacity,visibility] duration-200 ease-out ${
           mobileMenuOpen ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
         }`}
       >
@@ -168,9 +165,9 @@ export default function Navbar() {
         <div className="flex flex-col items-center gap-3 w-full max-w-sm pt-4 border-t border-border/50">
           <Link
             href="/#audit"
-            className="w-full inline-flex items-center justify-center gap-2 bg-foreground text-background border-2 border-foreground px-8 py-3.5 rounded-md text-sm font-bold uppercase tracking-wider min-h-[48px] shadow-sm active:scale-95 transition-transform"
+            className="w-full inline-flex items-center justify-center gap-2 bg-cta text-cta-foreground px-8 py-3.5 rounded-md text-sm font-bold uppercase tracking-wider min-h-[48px] shadow-sm active:scale-[0.97] transition-transform duration-150 ease-out"
           >
-            Claim Free Brand Audit
+            Get free audit
             <ArrowRight size={18} />
           </Link>
           <a
